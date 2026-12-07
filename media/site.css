@@ -174,7 +174,7 @@ h3 {
 
 .nav-brand {
     display: inline-flex;
-    align-items: baseline;
+    align-items: center;
     gap: 0.45rem;
     font-family: "Odin Rounded", sans-serif;
     font-size: 1.25rem;
@@ -182,6 +182,11 @@ h3 {
     text-decoration: none;
     text-transform: uppercase;
     letter-spacing: 0.08em;
+}
+
+.nav-brand img {
+    width: 44px;
+    height: 44px;
 }
 
 .nav-links {
@@ -324,7 +329,8 @@ h3 {
     text-shadow: 0 6px 7px rgba(0, 0, 0, 0.5);
 }
 
-.page-intro + .site-button {
+.page-intro + .site-button,
+.story-copy > p + .site-button {
     margin-top: 1.75rem;
 }
 
@@ -866,22 +872,6 @@ h3 {
     text-shadow: var(--shadow);
 }
 
-.review-card {
-    grid-column: span 6;
-}
-
-.review-score {
-    display: inline-grid;
-    width: 92px;
-    height: 92px;
-    margin-bottom: 1rem;
-    border: 4px solid currentColor;
-    border-radius: 50%;
-    font-family: "Titan One", sans-serif;
-    font-size: 2rem;
-    place-items: center;
-}
-
 .resource-card {
     grid-column: span 6;
 }
@@ -977,56 +967,6 @@ h3 {
     text-align: center;
 }
 
-.coming-soon-shell {
-    display: grid;
-    min-height: calc(100svh - 76px);
-    width: min(980px, calc(100% - 2rem));
-    margin: 0 auto;
-    padding: clamp(3rem, 8vw, 7rem) 0;
-    place-items: center;
-}
-
-.coming-soon-card {
-    width: 100%;
-    overflow: hidden;
-    border: 4px solid var(--white);
-    border-radius: 0.5rem;
-    color: var(--ink);
-    background: var(--paper);
-    box-shadow: 14px 16px 0 rgba(0, 0, 0, 0.42);
-    text-align: center;
-}
-
-.coming-soon-colors {
-    display: grid;
-    height: clamp(20px, 4vw, 38px);
-    grid-template-columns: repeat(4, 1fr);
-}
-
-.coming-soon-colors span:nth-child(1) { background: var(--lavender); }
-.coming-soon-colors span:nth-child(2) { background: var(--pink); }
-.coming-soon-colors span:nth-child(3) { background: var(--amber); }
-.coming-soon-colors span:nth-child(4) { background: var(--cyan); }
-
-.coming-soon-card h1 {
-    margin: 0;
-    padding: clamp(2.5rem, 7vw, 5.5rem) 1.25rem 0;
-    font-family: "Titan One", sans-serif;
-    font-size: clamp(3.5rem, 10vw, 8rem);
-    font-weight: 400;
-    line-height: 0.9;
-    text-transform: uppercase;
-}
-
-.coming-soon-card p {
-    margin: 0;
-    padding: 1.25rem 1.25rem clamp(2.5rem, 7vw, 5.5rem);
-    color: var(--navy);
-    font-family: "Odin Rounded", sans-serif;
-    font-size: clamp(1.4rem, 4vw, 2.4rem);
-    font-weight: 700;
-}
-
 .error-code {
     margin: 0;
     font-family: "Titan One", sans-serif;
@@ -1061,7 +1001,6 @@ h3 {
     .design-card,
     .design-card.third,
     .officer-card,
-    .review-card,
     .resource-card { grid-column: span 12; }
     .news-card { grid-template-columns: 1fr; }
     .news-date { display: block; padding: 0.8rem 1.2rem; text-align: left; }

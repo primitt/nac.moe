@@ -2,7 +2,6 @@
     ('/about', 'About'),
     ('/events', 'Events'),
     ('/news', 'News'),
-    ('/recommendations', 'Monthly Picks'),
     ('/officers', 'Officers'),
     ('/resources', 'Resources')
 ] %}
@@ -10,17 +9,17 @@
     <div class="nav-inner">
         <ul class="nav-links">
             {% for href, label in navigation %}
-            <li><a href="{{ href }}"{% if request.path == href or (href == '/recommendations' and request.path == '/reviews') %} aria-current="page"{% endif %}>{{ label }}</a></li>
+            <li><a href="{{ href }}"{% if request.path == href %} aria-current="page"{% endif %}>{{ label }}</a></li>
             {% endfor %}
         </ul>
         <details class="mobile-menu">
             <summary aria-label="Open navigation menu">Menu</summary>
             <ul>
                 {% for href, label in navigation %}
-                <li><a href="{{ href }}"{% if request.path == href or (href == '/recommendations' and request.path == '/reviews') %} aria-current="page"{% endif %}>{{ label }}</a></li>
+                <li><a href="{{ href }}"{% if request.path == href %} aria-current="page"{% endif %}>{{ label }}</a></li>
                 {% endfor %}
             </ul>
         </details>
-        <a class="nav-brand" href="/">NAC</a>
+        <a class="nav-brand" href="/"><img src="/media/favicon.png" alt="" width="44" height="44">NAC</a>
     </div>
 </nav>

@@ -6,7 +6,7 @@ import random
 
 from flask import Flask, redirect, render_template, request, send_from_directory
 
-from db.db import events, news, officers, reviews, settings
+from db.db import events, news, officers, settings
 
 
 registration_form = "https://docs.google.com/forms/d/e/1FAIpQLSfI6Opr3IL-Gvt7f3go34lME8UWC0dMvBVzSx0HfaVezoRfwA/viewform?usp=dialog"
@@ -138,12 +138,6 @@ def past_officers_page():
     for officer in past_officers:
         grouped_officers.setdefault(officer.year or 'Unknown', []).append(officer)
     return render_template('past_officers.html', grouped_officers=grouped_officers)
-
-
-@app.route('/recommendations')
-@app.route('/reviews')
-def monthly_picks_page():
-    return render_template('comingsoon.html')
 
 
 @app.route('/about')
