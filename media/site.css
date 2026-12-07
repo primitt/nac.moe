@@ -191,6 +191,15 @@ h3 {
     height: 44px;
 }
 
+.nav-brand .brand-word {
+    -webkit-text-stroke: 0.75px rgba(0, 0, 0, 0.8);
+    text-shadow: 0 3px 4px rgba(0, 0, 0, 0.6);
+}
+
+.nav-brand .northwood { color: var(--regent); }
+.nav-brand .anime { color: var(--puce); }
+.nav-brand .club { color: var(--lavender); }
+
 .nav-links {
     display: flex;
     margin: 0;
