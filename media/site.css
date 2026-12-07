@@ -176,12 +176,14 @@ h3 {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    font-family: "Odin Rounded", sans-serif;
-    font-size: 1.25rem;
+    font-family: "TightSpot BB", "Titan One", sans-serif;
+    font-size: 1.75rem;
+    font-style: italic;
     font-weight: 700;
+    line-height: 1;
     text-decoration: none;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.02em;
 }
 
 .nav-brand img {
