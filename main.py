@@ -3,6 +3,7 @@ from datetime import datetime
 import json
 import os
 import random
+import subprocess
 
 from flask import Flask, redirect, render_template, request, send_from_directory
 
@@ -21,6 +22,24 @@ SHORT_JSON_PATH = os.path.join(app.root_path, 'short.json')
 
 for setting_name in DEFAULTS:
     settings.get_or_create(name=setting_name, defaults={'value': 'TBD'})
+
+
+def current_commit():
+    """Short git hash of the deployed code, read once when the app starts."""
+    try:
+        return subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=app.root_path,
+                              capture_output=True, text=True, timeout=5,
+                              check=True).stdout.strip() or None
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+COMMIT_HASH = current_commit()
+
+
+@app.context_processor
+def inject_site_meta():
+    return {'commit_hash': COMMIT_HASH, 'current_year': datetime.now().year}
 
 
 def is_valid_short_name(name):

@@ -7,7 +7,7 @@
         <div>
             <p class="footer-title">Keep in touch</p>
             <ul class="footer-links">
-                <li><a href="mailto:priansh@nac.moe">priansh@nac.moe</a></li>
+                <li><a href="mailto:hello@nac.moe">hello@nac.moe</a></li>
                 <li><a href="https://instagram.com/nac.moe" target="_blank" rel="noopener noreferrer">Instagram @nac.moe</a></li>
             </ul>
         </div>
@@ -15,5 +15,9 @@
             <p class="footer-title">NAC 2026</p>
             <p class="footer-copy">Designed by Ray Ta (Class of 2026)<br>Programmed by Priansh Mittra (Class of 2026)</p>
         </div>
+    </div>
+    <div class="footer-bottom">
+        <p>Copyright {{ current_year }} Northwood Anime Club. Member of <a href="https://animage.moe" target="_blank" rel="noopener noreferrer">Animage Network</a> since 2026.</p>
+        <p class="footer-build">Build {% if commit_hash %}<a href="https://github.com/primitt/nac.moe/commit/{{ commit_hash }}" target="_blank" rel="noopener noreferrer"><code>{{ commit_hash }}</code></a>{% else %}<code>dev</code>{% endif %}</p>
     </div>
 </footer>

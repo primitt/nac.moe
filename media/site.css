@@ -926,16 +926,14 @@ h3 {
 }
 
 .site-footer {
-    border-top: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(2, 4, 16, 0.78);
-    backdrop-filter: blur(18px);
+    background: linear-gradient(to bottom, rgba(2, 4, 16, 0), rgba(2, 4, 16, 0.6) 55%);
 }
 
 .footer-inner {
     display: grid;
     width: min(1180px, calc(100% - 2rem));
     margin: 0 auto;
-    padding: 2.5rem 0 3.25rem;
+    padding: 4rem 0 2rem;
     grid-template-columns: 1.3fr 1fr 1fr;
     gap: 2rem;
 }
@@ -965,6 +963,33 @@ h3 {
 
 .footer-meta {
     text-align: right;
+}
+
+.footer-bottom {
+    display: flex;
+    width: min(1180px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: 1.1rem 0 2rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+.footer-bottom a {
+    color: rgba(255, 255, 255, 0.78);
+    text-underline-offset: 0.2rem;
+}
+
+.footer-build code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85rem;
 }
 
 .error-card {
