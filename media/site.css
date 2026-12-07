@@ -108,7 +108,7 @@ body > .sky-backdrop {
     position: fixed;
     inset: -18px;
     z-index: 0;
-    background: url("/media/design-background.png") center / cover no-repeat;
+    background: url("/media/design-background.webp") center / cover no-repeat;
     filter: blur(9px);
     opacity: 0.71;
     pointer-events: none;

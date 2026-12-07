@@ -19,6 +19,7 @@ OFFICER_CARD_COLORS = (
     'paper', 'indigo', 'rose', 'teal'
 )
 SHORT_JSON_PATH = os.path.join(app.root_path, 'short.json')
+MEDIA_MAX_AGE = 7 * 24 * 60 * 60
 
 for setting_name in DEFAULTS:
     settings.get_or_create(name=setting_name, defaults={'value': 'TBD'})
@@ -92,7 +93,8 @@ def index():
 
 @app.route('/media/<path:path>')
 def media(path):
-    return send_from_directory(os.path.join(app.root_path, 'media'), path)
+    # Cache static assets for a week so browsers and Cloudflare skip revalidating them.
+    return send_from_directory(os.path.join(app.root_path, 'media'), path, max_age=MEDIA_MAX_AGE)
 
 
 @app.route('/short/<name>')
